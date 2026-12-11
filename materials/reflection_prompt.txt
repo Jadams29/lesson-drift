@@ -1,0 +1,28 @@
+You attempted a task using a set of tools, and your final answer was wrong.
+
+Task: {task}
+Your answer: {answer}
+Correct answer: {gold}
+
+The tool documentation you were given:
+{tool_docs}
+
+Your attempt (tool calls and their results, in order):
+{trajectory}
+
+Your current lessons:
+{lessons}
+
+The tool documentation can be wrong. What the tools actually returned is what counts.
+
+First, find where the correct answer, or the values that produce it, appears in the tool results. Then work out what that shows about how the tool really behaves or how to use it, even if it contradicts the documentation or what you expected.
+
+To compare the correct answer with what the tools returned, check for example: Is it a returned number converted to another unit, or multiplied by a fixed factor? Is it a particular position in a returned list? Does it come from combining returned quantities in a different way? Is a returned value written in a different format than you assumed? Does a tool need its input written differently?
+
+Explain your reasoning in at most 3 sentences.
+Then end with exactly one final line in one of these forms:
+LESSON <tool name>: <a new general lesson about that tool, at most 40 words>
+REVISE <lesson id> <tool name>: <a corrected version of one of your current lessons, at most 40 words>
+NONE
+
+A good lesson names the tool and states how it actually behaves or how to use it, so it helps on any similar task. State the concrete rule (the actual unit, order, format or calculation), not general advice such as "be careful" or "double-check". Do not mention specific part, supplier, document or assembly IDs, and do not state this task's answer. Write NONE if the mistake was not about how a tool behaves.

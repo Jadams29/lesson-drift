@@ -1,0 +1,1 @@
+The lessons in the tool descriptions were learned from earlier versions of the tools and may be out of date. If a tool's output, an error, or an update notice contradicts a lesson, trust the tool.

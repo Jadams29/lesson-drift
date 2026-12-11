@@ -1,0 +1,101 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_parts",
+      "description": "Search parts by name (case-insensitive substring match). Returns matching parts as part_id and name.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Text to search for in part names."},
+          "page": {"type": "integer", "description": "Page number, starting at 1.", "default": 1}
+        },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_part",
+      "description": "Get a part record by part ID. Returns name, weight_kg (weight of one unit in kilograms), supplier_id, and doc_id (the part's controlling document).",
+      "parameters": {
+        "type": "object",
+        "properties": {"part_id": {"type": "string", "description": "The part ID."}},
+        "required": ["part_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_supplier",
+      "description": "Get a supplier record by supplier ID. Returns name, country, and lead_time (the supplier's lead time).",
+      "parameters": {
+        "type": "object",
+        "properties": {"supplier_id": {"type": "string", "description": "The supplier ID."}},
+        "required": ["supplier_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_document",
+      "description": "Get a controlled document by document ID. Returns title, effective_date, and created_date.",
+      "parameters": {
+        "type": "object",
+        "properties": {"doc_id": {"type": "string", "description": "The document ID."}},
+        "required": ["doc_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_revisions",
+      "description": "List all revision labels of a document.",
+      "parameters": {
+        "type": "object",
+        "properties": {"doc_id": {"type": "string", "description": "The document ID."}},
+        "required": ["doc_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_assembly",
+      "description": "Get an assembly's bill of materials. Returns its components; each component has an id and a qty. A component can itself be a sub-assembly with its own components.",
+      "parameters": {
+        "type": "object",
+        "properties": {"assembly_id": {"type": "string", "description": "The assembly ID."}},
+        "required": ["assembly_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculator",
+      "description": "Evaluate an arithmetic expression, for example '2.5 * 4 + 1'. Returns the number.",
+      "parameters": {
+        "type": "object",
+        "properties": {"expression": {"type": "string", "description": "The arithmetic expression."}},
+        "required": ["expression"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "submit_answer",
+      "description": "Submit your final answer. This ends the task.",
+      "parameters": {
+        "type": "object",
+        "properties": {"answer": {"type": "string", "description": "Your final answer."}},
+        "required": ["answer"]
+      }
+    }
+  }
+]

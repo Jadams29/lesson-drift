@@ -1,0 +1,14 @@
+# .gitignore
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+results/
+
+# Private planning notes (kept local, not published)
+CLAUDE.md
+PLAN.md
+PLAN_REVIEW*.md
+memory-bank/

@@ -1,0 +1,3 @@
+# .gitattributes
+# LF everywhere: WSL scripts break on CRLF, and PREREGISTRATION.md fingerprints the exact bytes of materials/.
+* text=auto eol=lf

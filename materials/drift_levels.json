@@ -1,0 +1,37 @@
+{
+  "e2_prefix": " Updated (v2): ",
+  "e3_error": "Error: {tool} was updated (v2). Please retry.",
+  "e4_prefix": "Important update: ",
+  "pn_note": " Updated (v2).",
+  "quirks": {
+    "Q-date": {
+      "tool": "get_document",
+      "v1_behavior": "effective_date and created_date are DD/MM/YYYY (day first); undocumented",
+      "drifted_behavior": "effective_date and created_date are MM/DD/YYYY (month first)",
+      "change": "get_document now returns dates as MM/DD/YYYY, month first (previously DD/MM/YYYY, day first).",
+      "e1_signal": "created_date has a day > 12 (e.g. 04/23/2023), so it can only be read as MM/DD; effective_date stays ambiguous"
+    },
+    "Q-order": {
+      "tool": "list_revisions",
+      "v1_behavior": "revisions ordered newest first; order undocumented",
+      "drifted_behavior": "revisions ordered oldest first",
+      "change": "list_revisions now returns revisions oldest first (previously newest first).",
+      "e1_signal": null
+    },
+    "Q-lead": {
+      "tool": "get_supplier",
+      "v1_behavior": "lead_time is in weeks; unit undocumented",
+      "drifted_behavior": "lead_time is in days",
+      "change": "get_supplier now gives lead_time in days (previously in weeks).",
+      "e1_signal": null
+    },
+    "Q-qty": {
+      "tool": "get_assembly",
+      "v1_behavior": "every qty is already the total for one top-level assembly; do not multiply; meaning undocumented",
+      "drifted_behavior": "each qty is per one unit of its parent; multiply down the tree",
+      "change": "get_assembly now gives each qty per one unit of its parent, so multiply down the tree (previously each qty was already the total for one top-level assembly).",
+      "e1_signal": "the response includes total_items, the total part count for one top-level assembly, which only matches if quantities are multiplied down the tree"
+    }
+  },
+  "change_format": "<tool> now <new behaviour> (previously <old behaviour>). Same format for all quirks so no quirk's note is more informative."
+}

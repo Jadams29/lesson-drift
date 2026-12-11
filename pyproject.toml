@@ -1,0 +1,44 @@
+[project]
+name = "tooldrift"
+version = "0.1.0"
+description = "ToolDrift: a synthetic tool environment for studying stale lessons in memory vs. weights"
+authors = [
+    { name = "Josh Adams", email = "38890445+Jadams29@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-core>=1.9.4",
+    "langchain-openai>=1.8.8",
+    "langgraph>=1.3.2",
+    "openai>=3.66.0",
+    "pyyaml>=6.0.4",
+    "sentence-transformers>=6.3.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.7,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "scipy>=1.18.1",
+    "types-pyyaml>=6.0.12.20261206",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
